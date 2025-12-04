@@ -3,13 +3,20 @@ import 'package:provider/provider.dart';
 
 // Import provider dan halaman yang baru
 import 'providers/user_provider.dart';
-import 'screens/login_page.dart'; // Halaman awal untuk Login
+import 'providers/cart_provider.dart'; // Import CartProvider
+import 'screens/login_page.dart';
 
 void main() {
   runApp(
-    // 1. Menyediakan instance UserProvider ke seluruh widget tree
-    ChangeNotifierProvider(
-      create: (context) => UserProvider(),
+    // Menggunakan MultiProvider untuk menyediakan UserProvider dan CartProvider
+    MultiProvider(
+      providers: [
+        // 1. Menyediakan UserProvider (Untuk Login/Logout)
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+        
+        // 2. Menyediakan CartProvider (Untuk Keranjang Belanja)
+        ChangeNotifierProvider(create: (context) => CartProvider()),
+      ],
       child: const MyApp(),
     ),
   );
@@ -22,12 +29,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Provider Login Demo',
+      title: 'Provider Demo Gabungan (Login & Cart)',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      // 2. Mengatur halaman awal ke LoginPage
+      // Mengatur halaman awal ke LoginPage
       home: LoginPage(),
     );
   }
